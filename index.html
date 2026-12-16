@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una última carta...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #090909, #17151a, #0b0b0d);
+    color: #e8e2e5;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Estrellas */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+    radial-gradient(1px 1px at 20% 30%, #ffffff66 100%, transparent),
+    radial-gradient(1px 1px at 80% 20%, #ffffff55 100%, transparent),
+    radial-gradient(2px 2px at 50% 70%, #ffffff44 100%, transparent),
+    radial-gradient(1px 1px at 90% 85%, #ffffff66 100%, transparent),
+    radial-gradient(1px 1px at 10% 80%, #ffffff55 100%, transparent);
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 750px;
+    margin: auto;
+    padding: 60px 0;
+    text-align: center;
+}
+
+/* Portada */
+.portada {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.corazon {
+    font-size: 42px;
+    color: #a77d8d;
+    margin-bottom: 25px;
+    animation: latido 2s infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 55px);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    color: #aaa0a8;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.spotify {
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 35px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.spotify iframe {
+    width: 100%;
+    height: 152px;
+    border: none;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #9c7587;
+    color: #e8dce2;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #9c7587;
+    color: white;
+    box-shadow: 0 0 25px #9c758755;
+}
+
+/* Carta */
+#carta {
+    display: none;
+    animation: aparecer 2s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carta-contenido {
+    background: #ffffff08;
+    border: 1px solid #ffffff15;
+    padding: 45px 40px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 10px 50px #00000055;
+    backdrop-filter: blur(8px);
+}
+
+.titulo-carta {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 30px;
+    color: #c49aaa;
+    margin-bottom: 35px;
+    font-weight: 400;
+}
+
+.carta-contenido p {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #d1c8ce;
+    margin-bottom: 22px;
+    font-weight: 300;
+}
+
+.frase {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #c49aaa;
+    margin: 40px 0;
+    line-height: 1.7;
+}
+
+.firma {
+    text-align: right;
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #c49aaa;
+}
+
+.final {
+    text-align: center;
+    margin-top: 50px;
+    padding: 25px;
+    color: #9e929a;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 600px) {
+    .carta-contenido {
+        padding: 30px 22px;
+    }
+
+    .carta-contenido p {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <!-- PORTADA -->
+    <section class="portada" id="portada">
+
+        <div class="corazon">♡</div>
+
+        <h1>Una última carta...</h1>
+
+        <p class="subtitulo">
+            A ALGUIEN QUE SIGNIFICÓ MUCHO PARA MÍ
+        </p>
+
+        <!-- CANCIÓN -->
+        <div class="spotify">
+            <iframe
+                src="https://open.spotify.com/embed/track/0tXFWZC3ZF44vgi0h2o4iI?utm_source=generator"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <button onclick="abrirCarta()">
+            Leer mi última carta ♡
+        </button>
+
+    </section>
+
+
+    <!-- CARTA -->
+    <section id="carta">
+
+        <div class="carta-contenido">
+
+            <h2 class="titulo-carta">
+                Para ti, mi niña...
+            </h2>
+
+            <p>
+                La verdad es que no sé cómo expresar bien todo esto
+                que siento, pero haré lo posible por encontrar las
+                palabras adecuadas.
+            </p>
+
+            <p>
+                Últimamente te he notado demasiado distante y no
+                sabes cuánto me lastima. Escribo esto porque no sé
+                si nos volveremos a ver o si todavía querrás seguir
+                conmigo. Pero al ver los videos que compartes,
+                siento que poco a poco me doy cuenta de que quizá
+                realmente ya no me quieres en tu vida.
+            </p>
+
+            <p>
+                Yo hice todo lo posible para que pudieras llegar
+                a quererme de la misma manera en que yo te quiero.
+                Intenté demostrarte lo importante que eras para mí
+                y cuánto deseaba que las cosas funcionaran entre
+                nosotros.
+            </p>
+
+            <p>
+                En este texto solamente quiero decirte que ojalá
+                algún día encuentres a aquel hombre con el que sí
+                puedas, sí quieras y sí te nazca hacer todo aquello
+                que conmigo no se pudo.
+            </p>
+
+            <p>
+                Yo realmente te quise de verdad. Estuve dispuesto
+                a darlo todo por ti, porque yo sí quería que fueras
+                tú. Quería que fueras esa persona con la que pudiera
+                compartir mis días, mis planes, mis alegrías y hasta
+                mis momentos difíciles.
+            </p>
+
+            <p>
+                Pero lamentablemente las cosas no fueron iguales
+                de tu parte. Y aunque me duela aceptar que quizá
+                nuestros caminos ya no van hacia el mismo lugar,
+                tampoco quiero obligarte a quedarte donde tal vez
+                ya no quieres estar.
+            </p>
+
+            <div class="frase">
+                "A veces querer mucho a alguien también significa
+                aceptar que quizá ya no quiere caminar a tu lado."
+            </div>
+
+            <p>
+                Entonces quiero que seas feliz. Logra todo aquello
+                que alguna vez me contabas, cumple cada uno de tus
+                sueños y nunca dejes de luchar por lo que quieres.
+                Espero que la vida te regale momentos hermosos y
+                personas que sepan valorar lo increíble que eres.
+            </p>
+
+            <p>
+                Cuídate mucho, preciosa. Nunca dejes que te amen
+                menos de lo que mereces. Nunca dudes de lo valiosa
+                que eres y recuerda que mereces un amor que también
+                tenga ganas de quedarse.
+            </p>
+
+            <p>
+                Quizá no fui la persona con la que pudiste encontrar
+                todo lo que buscabas, pero quiero que sepas que lo
+                que sentí por ti fue sincero. No me arrepiento de
+                haberte querido ni de todos aquellos momentos que
+                pudimos compartir.
+            </p>
+
+            <div class="frase">
+                "Si algún día recuerdas lo nuestro, espero que
+                también puedas recordar que hubo alguien que
+                sinceramente deseaba que fueras tú."
+            </div>
+
+            <p>
+                Yo te voy a querer mucho y siempre guardaré un
+                pedacito de lo que vivimos en mi corazón.
+                No sé qué nos tenga preparado el futuro, pero
+                por ahora solamente quiero desearte lo mejor.
+            </p>
+
+            <p>
+                Te quiero mucho, mi niña hermosa. Nunca olvides
+                lo especial que eres y, sobre todo, nunca olvides
+                que mereces ser feliz.
+            </p>
+
+            <div class="firma">
+                Con mucho cariño... ♡
+            </div>
+
+        </div>
+
+        <div class="final">
+            FIN DE UNA HISTORIA, NO DE UN RECUERDO.
+            <br><br>
+            ♡
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+function abrirCarta() {
+
+    document.getElementById("portada").style.display = "none";
+
+    const carta = document.getElementById("carta");
+
+    carta.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
+
